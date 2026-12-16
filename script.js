@@ -430,11 +430,23 @@ function renderFps() {
     if(el) el.addEventListener('change', renderFps);
 });
 
-document.querySelectorAll('.preset-card').forEach(card => {
+document.querySelectorAll('.preset-card').forEach((card, index) => {
     card.addEventListener('click', () => {
+        const preset = presets[index];
+        if (!preset) return;
+
+        Object.keys(preset).forEach(key => {
+            const id = preset[key];
+            const item = findItem(componentData[key], id);
+            selections[key] = item || null;
+            
+            const selectEl = document.getElementById(key);
+            if (selectEl) selectEl.value = id;
+        });
+
+        updateSummary();
         showPage('config');
     });
 });
-
 updateSummary();
 renderFps();
