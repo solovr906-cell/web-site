@@ -430,19 +430,36 @@ function renderFps() {
     if(el) el.addEventListener('change', renderFps);
 });
 
+const presets = {
+    0: {
+        cpu: 'cpu1', mobo: 'mobo1', gpu: 'gpu1', ram: 'ram1',
+        ssd: 'ssd5', psu: 'psu1', case: 'case1', cooler: 'cooler1'
+    },
+    1: {
+        cpu: 'cpu6', mobo: 'mobo7', gpu: 'gpu9', ram: 'ram2',
+        ssd: 'ssd3', psu: 'psu2', case: 'case2', cooler: 'cooler2'
+    },
+    2: {
+        cpu: 'cpu10', mobo: 'mobo5', gpu: 'gpu13', ram: 'ram8',
+        ssd: 'ssd9', psu: 'psu10', case: 'case11', cooler: 'cooler12'
+    }
+};
 document.querySelectorAll('.preset-card').forEach((card, index) => {
     card.addEventListener('click', () => {
         const preset = presets[index];
         if (!preset) return;
-
         Object.keys(preset).forEach(key => {
             const id = preset[key];
             const item = findItem(componentData[key], id);
             selections[key] = item || null;
-            
             const selectEl = document.getElementById(key);
             if (selectEl) selectEl.value = id;
         });
+
+        updateSummary();
+        showPage('config');
+    });
+});
 
         updateSummary();
         showPage('config');
