@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфигуратор ПК</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <span class="logo">PC Builder</span>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-page="home">Главная</button>
+            <button class="nav-btn" data-page="config">Конфигуратор ПК</button>
+            <button class="nav-btn" data-page="fps">Счётчик ФПС</button>
+        </nav>
+    </div>
+</header>
+
+<div class="app">
+    <section id="page-home" class="page active">
+        <h1>Добро пожаловать</h1>
+        <p class="subhead">Собери свой ПК или посчитай ФПС в своих играх</p>
+        <div class="home-cards">
+            <div class="home-card" data-goto="config">
+                <h3>Конфигуратор ПК</h3>
+                <p>Подбери комплектующие и проверь совместимость</p>
+            </div>
+            <div class="home-card" data-goto="fps">
+                <h3>Счётчик ФПС</h3>
+                <p>Оцени, сколько кадров выдаст твоя сборка</p>
+            </div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <h4>Проверка совместимости</h4>
+                <p>Автоматически отслеживаем сокеты и типы памяти.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h4>Расчет ФПС</h4>
+                <p>Узнай, сколько кадров выдаст твоя сборка.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h4>Актуальные цены</h4>
+                <p>Считаем итоговую стоимость в реальном времени.</p>
+            </div>
+        </div>
+        <div class="presets-section">
+            <h2>Готовые сборки</h2>
+            <p class="subhead">Нажми на сборку, чтобы посмотреть её в конфигураторе</p>
+            
+            <div class="presets-grid">
+                <div class="preset-card">
+                    <div class="preset-badge">Бюджетная</div>
+                    <h3>Для учебы и офиса</h3>
+                    <p>AMD Ryzen 5 5600 + RTX 3050</p>
+                    <div class="preset-price">~ 65 000 ₽</div>
+                </div>
+                <div class="preset-card">
+                    <div class="preset-badge gold">Оптимальная</div>
+                    <h3>Для игр в Full HD</h3>
+                    <p>Intel Core i5-12400F + RTX 4060</p>
+                    <div class="preset-price">~ 90 000 ₽</div>
+                </div>
+                <div class="preset-card">
+                    <div class="preset-badge red">Максимальная</div>
+                    <h3>Для 4K и стримов</h3>
+                    <p>AMD Ryzen 7 7800X3D + RTX 4090</p>
+                    <div class="preset-price">~ 320 000 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-config" class="page">
+        <h1>Сборка ПК</h1>
+        <div class="config-grid">
+            <div class="components">
+                <div class="component-card" id="card-cpu">
+                    <div class="component-header"><span class="component-label">Процессор</span></div>
+                    <select id="cpu"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-cpu"></div>
+                </div>
+
+                <div class="component-card" id="card-mobo">
+                    <div class="component-header"><span class="component-label">Материнская плата</span></div>
+                    <select id="mobo"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-mobo"></div>
+                </div>
+
+                <div class="component-card" id="card-gpu">
+                    <div class="component-header"><span class="component-label">Видеокарта</span></div>
+                    <select id="gpu"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-gpu"></div>
+                </div>
+
+                <div class="component-card" id="card-ram">
+                    <div class="component-header"><span class="component-label">Оперативная память</span></div>
+                    <select id="ram"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-ram"></div>
+                </div>
+
+                <div class="component-card" id="card-ssd">
+                    <div class="component-header"><span class="component-label">SSD накопитель</span></div>
+                    <select id="ssd"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-ssd"></div>
+                </div>
+
+                <div class="component-card" id="card-psu">
+                    <div class="component-header"><span class="component-label">Блок питания</span></div>
+                    <select id="psu"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-psu"></div>
+                </div>
+
+                <div class="component-card" id="card-case">
+                    <div class="component-header"><span class="component-label">Корпус</span></div>
+                    <select id="case"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-case"></div>
+                </div>
+
+                <div class="component-card" id="card-cooler">
+                    <div class="component-header"><span class="component-label">Охлаждение</span></div>
+                    <select id="cooler"><option value="">Выбор</option></select>
+                    <div class="price-tag" id="price-cooler"></div>
+                 </div>
+                 </div>
+                 <div class="summary">
+                 <h2>Ваша сборка</h2>
+                 <div id="summary-list">
+                    <div class="summary-row empty" id="row-cpu"><span class="summary-name">Процессор</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-mobo"><span class="summary-name">Материнская плата</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-gpu"><span class="summary-name">Видеокарта</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-ram"><span class="summary-name">Оперативная память</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-ssd"><span class="summary-name">SSD</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-psu"><span class="summary-name">Блок питания</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-case"><span class="summary-name">Корпус</span><span class="summary-price">—</span></div>
+                    <div class="summary-row empty" id="row-cooler"><span class="summary-name">Охлаждение</span><span class="summary-price">—</span></div>
+                </div>
+                <div class="total">
+                    <span class="total-label">Итого</span>
+                    <span class="total-price zero" id="total">0 ₽</span>
+                </div>
+                <div id="compatibility-msg" class="warning ok" style="display: none;"></div>
+                <button class="btn-reset" id="reset">Сбросить сборку</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-fps" class="page">
+        <h1>Счётчик ФПС</h1>
+        <p class="subhead">Выберите процессор, видеокарту и игру - покажем примерный FPS</p>
+
+        <div class="fps-panel">
+            <div class="component-card">
+                <div class="component-header"><span class="component-label">Процессор</span></div>
+                <select id="fps-cpu"><option value="">Выбор</option></select>
+            </div>
+
+            <div class="component-card">
+                <div class="component-header"><span class="component-label">Видеокарта</span></div>
+                <select id="fps-gpu"><option value="">Выбор</option></select>
+            </div>
+
+            <div class="component-card">
+                <div class="component-header"><span class="component-label">Игра</span></div>
+                <select id="fps-game"><option value="">Выбор</option></select>
+            </div>
+
+            <div class="component-card">
+                <div class="component-header"><span class="component-label">Разрешение</span></div>
+                <select id="fps-res">
+                    <option value="1080">1920 × 1080 (Full HD)</option>
+                    <option value="1440">2560 × 1440 (2K)</option>
+                    <option value="2160">3840 × 2160 (4K)</option>
+                </select>
+            </div>
+
+            <div class="component-card">
+                <div class="component-header"><span class="component-label">Качество графики</span></div>
+                <select id="fps-quality">
+                    <option value="low">Низкое</option>
+                    <option value="medium">Среднее</option>
+                    <option value="high">Высокое</option>
+                    <option value="ultra">Ультра</option>
+                </select>
+            </div>
+
+            <div class="fps-result empty" id="fps-result">
+                <span class="fps-value">—</span>
+                <span class="fps-label">FPS</span>
+            </div>
+            <div id="fps-warning" class="warning" style="display: none; grid-column: 1 / -1;"></div>
+        </div>
+    </section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
