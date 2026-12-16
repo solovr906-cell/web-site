@@ -460,10 +460,3 @@ document.querySelectorAll('.preset-card').forEach((card, index) => {
         showPage('config');
     });
 });
-
-        updateSummary();
-        showPage('config');
-    });
-});
-updateSummary();
-renderFps();
